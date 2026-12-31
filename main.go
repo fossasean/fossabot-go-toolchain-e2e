@@ -1,10 +1,12 @@
-// Command titles prints the title of an HTML document read from standard input.
+// Command titles prints the title of an HTML document read from standard input, and the title's
+// SHA3-256 digest.
 package main
 
 import (
 	"fmt"
 	"os"
 
+	"golang.org/x/crypto/sha3"
 	"golang.org/x/net/html"
 )
 
@@ -14,7 +16,8 @@ func main() {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
-	fmt.Println(title(doc))
+	text := title(doc)
+	fmt.Printf("%s\n%x\n", text, sha3.Sum256([]byte(text)))
 }
 
 func title(n *html.Node) string {
